@@ -1,0 +1,4 @@
+[[permission]]
+identifier="studio"
+description="Local editor commands only"
+commands.allow=["agent_reply","agent_frame","agent_ready","engines","install_cohere","bootstrap","save","catalog","pick","backup","restore","record","stop","transcribe","cancel_speech","begin","finish","cancel"]

@@ -1,0 +1,12 @@
+VityStudio includes separate FFmpeg and FFprobe executables built from unmodified
+FFmpeg 8.1.1 under the GNU LGPL version 2.1 or later. See FFmpeg-LGPL.txt.
+The exact source archive is supplied alongside the DMG at
+https://github.com/mallicka/vitystudio/releases/tag/v0.2.0
+Build commands are in scripts/media.sh. Users may modify, debug and replace these
+executables in a locally re-signed copy. There is no warranty.
+
+Whisper.cpp and the OpenAI Whisper Tiny model are MIT licensed. See the
+accompanying licenses. Tabler Icons and uv are distributed under MIT.
+The optional CohereLabs/cohere-transcribe-2.0-nano weights are fetched on
+request from Hugging Face and are distributed separately under Apache 2.0.
+https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano

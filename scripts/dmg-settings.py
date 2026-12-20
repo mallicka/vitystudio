@@ -1,0 +1,9 @@
+format = "UDZO"
+files = ["src-tauri/target/release/bundle/macos/VityStudio.app"]
+symlinks = {"Applications": "/Applications"}
+icon = "src-tauri/icons/icon.icns"
+background = ".build-tools/installer.tiff"
+icon_locations = {"VityStudio.app": (160, 197), "Applications": (500, 197)}
+window_rect = ((200, 180), (660, 380))
+icon_size = 112
+text_size = 14

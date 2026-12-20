@@ -1,0 +1,4 @@
+interface:
+  display_name: "VityStudio"
+  short_description: "Edit and export movies in the local Mac studio"
+  default_prompt: "Use $vitystudio to inspect the active project and render a preview frame."
