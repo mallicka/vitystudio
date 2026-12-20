@@ -193,12 +193,14 @@ export async function movie(
       pan,
       fade,
     }));
+  const n = Math.ceil(duration(p) * p.fps);
   const ok = await invoke("begin", {
     name: p.name,
     ticket,
     width,
     height,
     fps: p.fps,
+    frames: n,
     sounds,
   });
   if (!ok) return;
@@ -207,7 +209,6 @@ export async function movie(
     canvas.width = width;
     canvas.height = height;
     const g = canvas.getContext("2d", { willReadFrequently: true })!;
-    const n = Math.ceil(duration(p) * p.fps);
     await document.fonts.ready;
     for (let i = 0; i < n; i++) {
       signal.throwIfAborted();

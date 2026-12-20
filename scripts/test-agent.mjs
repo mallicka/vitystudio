@@ -162,27 +162,48 @@ try {
   const png = join(root, "view.png");
   await tool("frame", { path: png, time: 2 });
   assert(statSync(png).size > 1000);
-  const movie = join(root, "clip.mp4");
-  await tool("export", { path: movie });
-  assert(statSync(movie).size > 1000);
-  const streams = JSON.parse(
-    execFileSync(
-      join(bin, "../ffprobe"),
-      [
-        "-v",
-        "error",
-        "-show_entries",
-        "stream=codec_name,width,height",
-        "-of",
-        "json",
-        movie,
-      ],
-      { encoding: "utf8" },
-    ),
-  ).streams;
-  assert(streams.some((s) => s.codec_name === "h264" && s.width === 1280));
-  assert(streams.some((s) => s.codec_name === "aac"));
-  console.log("PASS MCP frame, render, H.264 + AAC", root);
+  for (const [resolution, width] of [
+    ["720p", 1280],
+    ["4K", 3840],
+  ]) {
+    const movie = join(root, `clip-${resolution}.mp4`);
+    await tool("export", { path: movie, resolution });
+    assert(statSync(movie).size > 1000);
+    const streams = JSON.parse(
+      execFileSync(
+        join(bin, "../ffprobe"),
+        [
+          "-v",
+          "error",
+          "-show_entries",
+          "stream=codec_name,width,height,duration",
+          "-of",
+          "json",
+          movie,
+        ],
+        { encoding: "utf8" },
+      ),
+    ).streams;
+    const video = streams.find((s) => s.codec_name === "h264");
+    const sound = streams.find((s) => s.codec_name === "aac");
+    assert.equal(video.width, width);
+    assert(
+      Math.abs(
+        Number(video.duration) - Math.ceil(restored.active.duration * 24) / 24,
+      ) < 0.001,
+    );
+    assert(
+      Math.abs(Number(video.duration) - Number(sound.duration)) < 0.024,
+      "Audio and video should match within one AAC packet",
+    );
+    console.log(
+      "PASS MCP H.264 + AAC",
+      resolution,
+      video.duration,
+      sound.duration,
+      root,
+    );
+  }
   const dupFile = await rpcRaw("frame", { time: 1, path: png });
   assert(dupFile.isError);
   const conflict = await rpcRaw("remove_clip", {

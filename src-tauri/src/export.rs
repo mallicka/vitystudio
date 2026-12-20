@@ -52,12 +52,14 @@ pub async fn begin(
     width: u32,
     height: u32,
     fps: u32,
+    frames: u32,
     sounds: Vec<Sound>,
 ) -> Result<bool> {
     if !matches!(width, 720 | 1080 | 1280 | 1920 | 2160 | 3840)
         || !matches!(height, 720 | 1080 | 1280 | 1920 | 2160 | 3840)
         || width * height > 8294400
         || !matches!(fps, 24 | 30 | 60)
+        || frames == 0
         || sounds.len() > 256
     {
         return Err("Unsupported render settings".into());
@@ -112,8 +114,11 @@ pub async fn begin(
         inputs.push_str(&format!("[a{i}]"));
     }
     if !sounds.is_empty() {
+        // A slow VideoToolbox encode can let unlimited audio padding outrun
+        // the video stream. Bound the mix to the exact rendered frame count.
+        let samples = u64::from(frames) * 48000 / u64::from(fps);
         filter.push_str(&format!(
-            "{inputs}amix=inputs={}:normalize=0,apad[out]",
+            "{inputs}amix=inputs={}:normalize=0,apad=whole_len={samples},atrim=end_sample={samples}[out]",
             sounds.len()
         ));
         cmd.args([
@@ -123,7 +128,6 @@ pub async fn begin(
             "0:v",
             "-map",
             "[out]",
-            "-shortest",
             "-c:a",
             "aac",
             "-b:a",

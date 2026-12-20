@@ -2,7 +2,7 @@
 
 VityStudio is a local video and motion graphics editor for Apple silicon. Animate a whiteboard, layer video and sound, move the camera, transcribe speech and render an MP4. The desktop app includes a command-line client, a stdio MCP server and an [agent skill](skills/vitystudio/SKILL.md). All three work on the project you see in the editor.
 
-[Download VityStudio 0.2.0 for Apple silicon](https://github.com/mallicka/vitystudio/releases/download/v0.2.0/VityStudio-0.2.0-arm64.dmg) · [Release notes and checksum](https://github.com/mallicka/vitystudio/releases/tag/v0.2.0)
+[Download VityStudio 0.2.1 for Apple silicon](https://github.com/mallicka/vitystudio/releases/download/v0.2.1/VityStudio-0.2.1-arm64.dmg) · [Release notes and checksum](https://github.com/mallicka/vitystudio/releases/tag/v0.2.1)
 
 ## Install on macOS 14.2 or later
 
